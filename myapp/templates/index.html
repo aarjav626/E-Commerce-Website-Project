@@ -1,0 +1,118 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Django PostgreSQL Data</title>
+    <style>
+        table { width: 60%; border-collapse: collapse; margin: 20px 0; font-family: Arial, sans-serif; }
+        th, td { border: 1px solid #dddddd; padding: 10px; text-align: left; }
+        th { background-color: #092e20; color: white; } /* Django green! */
+        tr:nth-child(even) { background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+
+    <h2>Data directly from PostgreSQL (via Django ORM)</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Value</th>
+                <th>Review 1</th>
+                <th>Description 1</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td><strong>{{ row.id }}</strong></td>
+                <td>{{ row.value }}</td>
+                <td>{{ row.review_1 }}</td>
+                <td>{{ row.description_1 }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No data found in table.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Django PostgreSQL Data</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        
+        /* Table Styles */
+        table { width: 60%; border-collapse: collapse; margin-bottom: 40px; }
+        th, td { border: 1px solid #dddddd; padding: 10px; text-align: left; }
+        
+        /* Main table heading style (Django Green) */
+        .main-table th { background-color: #092e20; color: white; }
+        
+        /* Summary table heading style (Accent Blue/Grey) */
+        .summary-table th { background-color: #2c3e50; color: white; }
+        .summary-table { width: 40%; } /* Keeping the summary card table compact */
+        
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        h3 { margin-top: 0; color: #2c3e50; }
+    </style>
+</head>
+<body>
+
+    <h2>Data directly from PostgreSQL (via Django ORM)</h2>
+
+    <h3>Averages Breakdown by Value Group</h3>
+    <table class="summary-table">
+        <thead>
+            <tr>
+                <th>Value Group</th>
+                <th>Average Review Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for group in grouped_averages %}
+            <tr>
+                <td><strong>Value = {{ group.value }}</strong></td>
+                <td>{{ group.avg_review|floatformat:2 }} / 5.00</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="2">No grouped data found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+
+    <h3>All Database Records</h3>
+    <table class="main-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Value</th>
+                <th>Review 1</th>
+                <th>Description 1</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td><strong>{{ row.id }}</strong></td>
+                <td>{{ row.value }}</td>
+                <td>{{ row.review_1 }}</td>
+                <td>{{ row.description_1 }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

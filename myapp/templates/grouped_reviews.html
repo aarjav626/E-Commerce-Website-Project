@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Grouped Reviews</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f6f9; }
+        .group-card { background: white; margin-bottom: 25px; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .group-header { color: #092e20; border-bottom: 2px solid #e0e0e0; padding-bottom: 8px; margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { text-align: left; padding: 10px; border-bottom: 1px solid #eee; }
+        th { color: #555; font-weight: 600; }
+        .rating { color: #ffcc00; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    
+
+    <h2>PostgreSQL Data Grouped By 'Value'</h2>
+
+    {% for group in groups %}
+        
+        <div class="group-card">
+            <h3 class="group-header">Value Group: {{ group.value }}</h3>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Review 1</th>
+                        <th>Description 1</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in group.items %}
+                        <tr>
+                            <td><strong>{{ item.id }}</strong></td>
+                            <td><span class="rating">{{ item.review_1 }}</span></td>
+                            <td>{{ item.description_1 }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% empty %}
+        <p>No grouped data available.</p>
+    {% endfor %}
+
+</body>
+</html>

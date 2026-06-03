@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickShop | Minimalist E-Commerce</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #ffffff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            gap: 1.5rem; /* Ensures elements don't smash together on smaller screens */
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2b6cb0;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        /* Centered Search Bar Styles */
+        .search-container {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            max-width: 450px; /* Limits size so it stays nicely centered */
+            margin: 0 1rem;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            font-size: 0.95rem;
+            border: 1px solid #cbd5e0;
+            border-radius: 20px; /* Rounded minimalist pill shape */
+            outline: none;
+            background-color: #f7fafc;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .search-bar:focus {
+            background-color: #ffffff;
+            border-color: #2b6cb0;
+            box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        nav a {
+            margin-left: 1.5rem;
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #2b6cb0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e0 100%);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #4a5568;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: #2b6cb0;
+            color: white;
+            padding: 0.75rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .cta-btn:hover {
+            background-color: #2c5282;
+        }
+
+        /* Product Section */
+        .main-content {
+            padding: 3rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            position: relative;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background-color: #edf2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #a0aec0;
+            font-weight: bold;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Keeps images from looking stretched */
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2b6cb0;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            background-color: #319795;
+            color: white;
+            border: none;
+            padding: 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: auto;
+            transition: background 0.2s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #2c7a7b;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a202c;
+            color: #a0aec0;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 1rem;
+            }
+            .search-container {
+                max-width: 100%;
+                margin: 0;
+                order: 3; /* Shifts search bar to the bottom of the header stack on phones */
+            }
+            nav a {
+                margin: 0 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">QuickShop</a>
+        
+        <form class="search-container" action="/search" method="GET">
+            <input type="text" name="q" class="search-bar" placeholder="Search essentials...">
+        </form>
+<a href="/"><search_results class="html"></search_results></a>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Shop</a>
+            <a href="#">About</a>
+            <a href="#">Cart (0)</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Upgrade Your Everyday Carry</h1>
+        <p>Discover our curated collection of premium minimalist essentials.</p>
+        <a href="#" class="cta-btn">Shop Collection</a>
+    </section>
+
+    <main class="main-content">
+        <h2 class="section-title">Featured Products</h2>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRANgo6eusRlqm5-0FsVepReeD1csZ_J01hfA&s" alt="Minimalist Leather Wallet"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Minimalist Leather Wallet</h3>
+                    <div class="product-price">$45.00</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt0_wjBJLMhhRvRx1rvEUPUGID3svaaZHPsw&s" alt="Stainless Steel Water Bottle"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Stainless Steel Water Bottle</h3>
+                    <div class="product-price">$29.99</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="https://media-ik.croma.com/prod/https://media.tatacroma.com/Croma%20Assets/Entertainment/Headphones%20and%20Earphones/Images/315844_0_z2xPcwc3e.png?updatedAt=1760545692148" alt="Wireless Noise-Canceling Buds"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Wireless Noise-Canceling Buds</h3>
+                    <div class="product-price">$119.00</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image"><img src="https://m.media-amazon.com/images/I/61e4UqazvwL._AC_UF1000,1000_QL80_.jpg" alt="Matte Black Desk Organizer"></div>
+                <div class="product-info">
+                    <h3 class="product-title">Matte Black Desk Organizer</h3>
+                    <div class="product-price">$35.50</div>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 QuickShop Inc. All rights reserved.</p>
+    </footer>
+    
+</body>
+</html>
